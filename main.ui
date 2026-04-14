@@ -1,0 +1,906 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1100</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Restorant Da Vinci</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#central { background-color: #0c0906; }
+QLabel { color: #d4c4b2; background: transparent; }
+QLabel#title { font-family: 'Georgia', 'Times New Roman', serif; font-size: 24px; font-weight: bold; color: #f5eadd; }
+QFrame#statChip, QFrame#statChip_2, QFrame#statChip_3 { background-color: transparent; border: 1px solid #3d3020; border-radius: 12px; }
+QLabel#statVal, QLabel#statVal_2, QLabel#statVal_3 { font-size: 20px; font-weight: bold; color: #e0bf8b; }
+QLabel#statLbl, QLabel#statLbl_2, QLabel#statLbl_3 { font-size: 10px; color: #7a6345; letter-spacing: 1px; }
+QFrame#panel, QFrame#panel_2 { background-color: #120e0a; border: 1px solid #2e2417; border-radius: 12px; }
+QLabel#panelTitle, QLabel#panelTitle_2 { font-size: 14px; font-weight: bold; color: #e0bf8b; }
+QLabel#formLabel, QLabel#formLabel_2, QLabel#formLabel_3, QLabel#formLabel_4, QLabel#formLabel_5 { font-size: 10px; color: #7a6345; letter-spacing: 1px; }
+QLineEdit, QTimeEdit, QSpinBox { background-color: #17120d; border: 1px solid #3d3020; border-radius: 8px; padding: 4px 12px; color: #d4c4b2; font-size: 13px; }
+QLineEdit:focus, QTimeEdit:focus, QSpinBox:focus { border: 1px solid #c49c5e; background-color: #1f1811; }
+QLineEdit::placeholder { color: #5c4a33; }
+QSpinBox::up-button, QSpinBox::down-button, QTimeEdit::up-button, QTimeEdit::down-button { background-color: rgba(224, 191, 139, 0.1); border: none; width: 16px; }
+
+QPushButton#btnInsert { background-color: transparent; border: 1px solid #e0bf8b; border-radius: 8px; color: #e0bf8b; font-size: 13px; font-weight: bold; padding: 8px 18px; }
+QPushButton#btnInsert:hover { background-color: rgba(224, 191, 139, 0.15); }
+QPushButton#btnInsert:pressed { background-color: rgba(224, 191, 139, 0.3); }
+
+QPushButton#btnDelete { background-color: transparent; border: 1px solid #5c2e2e; border-radius: 8px; color: #b36b6b; font-size: 13px; padding: 8px 18px; }
+QPushButton#btnDelete:hover { background-color: rgba(92, 46, 46, 0.2); }
+QPushButton#btnSearch { background-color: transparent; border: 1px solid #303d52; border-radius: 8px; color: #7293c4; font-size: 13px; padding: 7px 16px; }
+QPushButton#btnSearch:hover { background-color: rgba(48, 61, 82, 0.3); }
+QPushButton#btn_sort, QPushButton#btn_display { background-color: transparent; border: 1px solid #3d3020; border-radius: 8px; color: #a38965; font-size: 13px; padding: 7px 16px; }
+QPushButton#btn_sort:hover, QPushButton#btn_display:hover { border-color: #e0bf8b; color: #e0bf8b; }
+
+QTableWidget { background-color: transparent; border: none; color: #d4c4b2; font-size: 13px; outline: none; }
+QTableWidget::item { padding: 10px 12px 10px 2px; border-bottom: 1px solid #1f1811; }
+QTableWidget::item:selected { background-color: rgba(224, 191, 139, 0.1); color: #f5eadd; }
+QHeaderView::section { background-color: transparent; color: #7a6345; font-size: 10px; letter-spacing: 1px; padding: 10px 12px 10px 2px; border: none; border-bottom: 1px solid #2e2417; text-align: left; }
+   style sheet saya kayak gini</string>
+  </property>
+  <widget class="QWidget" name="central">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>24</number>
+    </property>
+    <property name="leftMargin">
+     <number>32</number>
+    </property>
+    <property name="topMargin">
+     <number>32</number>
+    </property>
+    <property name="rightMargin">
+     <number>32</number>
+    </property>
+    <property name="bottomMargin">
+     <number>32</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="headerFrame">
+      <property name="styleSheet">
+       <string notr="true">background: transparent; border-bottom: 1px solid #2e2417; padding-bottom: 8px;</string>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>16</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="icon">
+         <property name="minimumSize">
+          <size>
+           <width>46</width>
+           <height>46</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>46</width>
+           <height>46</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Segoe UI Emoji</family>
+           <pointsize>18</pointsize>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">border: 1px solid #4a3b26; border-radius: 23px; color: #b39b7d;</string>
+         </property>
+         <property name="text">
+          <string>🍽</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="titleLayout">
+         <property name="leftMargin">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="title">
+           <property name="text">
+            <string>Restorant Da Vinci</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QFrame" name="statChip">
+         <property name="minimumSize">
+          <size>
+           <width>100</width>
+           <height>0</height>
+          </size>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_2">
+          <property name="spacing">
+           <number>2</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="statVal">
+            <property name="text">
+             <string>3</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="statLbl">
+            <property name="text">
+             <string>RESERVASI</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="statChip_2">
+         <property name="minimumSize">
+          <size>
+           <width>100</width>
+           <height>0</height>
+          </size>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_3">
+          <property name="spacing">
+           <number>2</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="statVal_2">
+            <property name="text">
+             <string>12</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="statLbl_2">
+            <property name="text">
+             <string>TOTAL TAMU</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="statChip_3">
+         <property name="minimumSize">
+          <size>
+           <width>120</width>
+           <height>0</height>
+          </size>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_4">
+          <property name="spacing">
+           <number>2</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="statVal_3">
+            <property name="text">
+             <string>M-1</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="statLbl_3">
+            <property name="text">
+             <string>MEJA PERTAMA</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="0,1">
+      <property name="spacing">
+       <number>24</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="panel">
+        <property name="minimumSize">
+         <size>
+          <width>320</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>320</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_5">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QWidget" name="formHeader" native="true">
+           <property name="styleSheet">
+            <string notr="true">background:transparent; border-bottom:1px solid #2e2417;</string>
+           </property>
+           <layout class="QHBoxLayout" name="horizontalLayout_3">
+            <property name="leftMargin">
+             <number>22</number>
+            </property>
+            <property name="topMargin">
+             <number>18</number>
+            </property>
+            <property name="rightMargin">
+             <number>22</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="panelTitle">
+              <property name="text">
+               <string>Input Reservasi</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QWidget" name="formBody" native="true">
+           <property name="styleSheet">
+            <string notr="true">background:transparent;</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_6">
+            <property name="spacing">
+             <number>22</number>
+            </property>
+            <property name="leftMargin">
+             <number>22</number>
+            </property>
+            <property name="topMargin">
+             <number>20</number>
+            </property>
+            <property name="rightMargin">
+             <number>22</number>
+            </property>
+            <property name="bottomMargin">
+             <number>22</number>
+            </property>
+            <item>
+             <layout class="QVBoxLayout" name="vbox_nama">
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="formLabel">
+                <property name="text">
+                 <string>NAMA PEMESAN</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="inp_nama">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>34</height>
+                 </size>
+                </property>
+                <property name="placeholderText">
+                 <string>cth: Budi Santoso</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_4">
+              <property name="spacing">
+               <number>12</number>
+              </property>
+              <item>
+               <layout class="QVBoxLayout" name="verticalLayout_7">
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="formLabel_2">
+                  <property name="text">
+                   <string>JUMLAH ORANG</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QSpinBox" name="inp_jumlah">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>34</height>
+                   </size>
+                  </property>
+                  <property name="minimum">
+                   <number>1</number>
+                  </property>
+                  <property name="maximum">
+                   <number>20</number>
+                  </property>
+                  <property name="value">
+                   <number>4</number>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="verticalLayout_8">
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="formLabel_3">
+                  <property name="text">
+                   <string>NOMOR MEJA</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QSpinBox" name="inp_meja">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>34</height>
+                   </size>
+                  </property>
+                  <property name="minimum">
+                   <number>1</number>
+                  </property>
+                  <property name="maximum">
+                   <number>30</number>
+                  </property>
+                  <property name="value">
+                   <number>7</number>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="vbox_jam">
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="formLabel_4">
+                <property name="text">
+                 <string>JAM RESERVASI</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QTimeEdit" name="inp_jam">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>34</height>
+                 </size>
+                </property>
+                <property name="displayFormat">
+                 <string>HH:mm</string>
+                </property>
+                <property name="time">
+                 <time>
+                  <hour>12</hour>
+                  <minute>0</minute>
+                  <second>0</second>
+                 </time>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="ornament">
+              <property name="styleSheet">
+               <string notr="true">color: #3d3020; font-size: 11px; margin: 4px 0;</string>
+              </property>
+              <property name="text">
+               <string>✦  ✦  ✦</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_5">
+              <property name="spacing">
+               <number>12</number>
+              </property>
+              <item>
+               <widget class="QPushButton" name="btnInsert">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>38</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>+ Insert</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnDelete">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>38</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Delete</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="sep">
+              <property name="styleSheet">
+               <string notr="true">border-top: 1px solid #2e2417; margin: 8px 0;</string>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::HLine</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="vbox_cari">
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="formLabel_5">
+                <property name="text">
+                 <string>PENCARIAN</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="horizontalLayout_6">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <item>
+                 <widget class="QLineEdit" name="inp_search">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>34</height>
+                   </size>
+                  </property>
+                  <property name="placeholderText">
+                   <string>Nama atau meja...</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btnSearch">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>34</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>Search</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_7">
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <item>
+               <widget class="QPushButton" name="btn_sort">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>34</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Sort Jam ↑</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btn_display">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>34</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>Display All</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="verticalSpacer">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="panel_2">
+        <layout class="QVBoxLayout" name="verticalLayout_9">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QWidget" name="tableHeader" native="true">
+           <property name="styleSheet">
+            <string notr="true">background:transparent; border-bottom:1px solid #2e2417;</string>
+           </property>
+           <layout class="QHBoxLayout" name="horizontalLayout_8">
+            <property name="leftMargin">
+             <number>22</number>
+            </property>
+            <property name="topMargin">
+             <number>18</number>
+            </property>
+            <property name="rightMargin">
+             <number>22</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="panelTitle_2">
+              <property name="text">
+               <string>Data Reservasi</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_2">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="tbl_note">
+              <property name="styleSheet">
+               <string notr="true">color: #7a6345; font-size: 11px; font-style: italic;</string>
+              </property>
+              <property name="text">
+               <string>urutan jam reservasi</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="table">
+           <property name="editTriggers">
+            <set>QAbstractItemView::NoEditTriggers</set>
+           </property>
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectRows</enum>
+           </property>
+           <property name="showGrid">
+            <bool>false</bool>
+           </property>
+           <attribute name="horizontalHeaderDefaultSectionSize">
+            <number>140</number>
+           </attribute>
+           <attribute name="horizontalHeaderStretchLastSection">
+            <bool>true</bool>
+           </attribute>
+           <attribute name="verticalHeaderVisible">
+            <bool>false</bool>
+           </attribute>
+           <row/>
+           <row/>
+           <row/>
+           <column>
+            <property name="text">
+             <string>    No.</string>
+            </property>
+            <property name="textAlignment">
+             <set>AlignLeading|AlignVCenter</set>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>NAMA PEMESAN</string>
+            </property>
+            <property name="textAlignment">
+             <set>AlignLeading|AlignVCenter</set>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>ORANG</string>
+            </property>
+            <property name="textAlignment">
+             <set>AlignLeading|AlignVCenter</set>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>JAM</string>
+            </property>
+            <property name="textAlignment">
+             <set>AlignLeading|AlignVCenter</set>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>MEJA</string>
+            </property>
+            <property name="textAlignment">
+             <set>AlignLeading|AlignVCenter</set>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>STATUS</string>
+            </property>
+            <property name="textAlignment">
+             <set>AlignLeading|AlignVCenter</set>
+            </property>
+           </column>
+           <item row="0" column="0">
+            <property name="text">
+             <string>    1</string>
+            </property>
+           </item>
+           <item row="0" column="1">
+            <property name="text">
+             <string>Ahmad Fauzi</string>
+            </property>
+           </item>
+           <item row="0" column="2">
+            <property name="text">
+             <string>6 org</string>
+            </property>
+           </item>
+           <item row="0" column="3">
+            <property name="text">
+             <string>11:00</string>
+            </property>
+           </item>
+           <item row="0" column="4">
+            <property name="text">
+             <string>M-1</string>
+            </property>
+           </item>
+           <item row="0" column="5">
+            <property name="text">
+             <string>Confirmed</string>
+            </property>
+           </item>
+           <item row="1" column="0">
+            <property name="text">
+             <string>    2</string>
+            </property>
+           </item>
+           <item row="1" column="1">
+            <property name="text">
+             <string>Budi Santoso</string>
+            </property>
+           </item>
+           <item row="1" column="2">
+            <property name="text">
+             <string>4 org</string>
+            </property>
+           </item>
+           <item row="1" column="3">
+            <property name="text">
+             <string>12:00</string>
+            </property>
+           </item>
+           <item row="1" column="4">
+            <property name="text">
+             <string>M-3</string>
+            </property>
+           </item>
+           <item row="1" column="5">
+            <property name="text">
+             <string>Pending</string>
+            </property>
+           </item>
+           <item row="2" column="0">
+            <property name="text">
+             <string>    3</string>
+            </property>
+           </item>
+           <item row="2" column="1">
+            <property name="text">
+             <string>Siti Rahayu</string>
+            </property>
+           </item>
+           <item row="2" column="2">
+            <property name="text">
+             <string>2 org</string>
+            </property>
+           </item>
+           <item row="2" column="3">
+            <property name="text">
+             <string>13:30</string>
+            </property>
+           </item>
+           <item row="2" column="4">
+            <property name="text">
+             <string>M-7</string>
+            </property>
+           </item>
+           <item row="2" column="5">
+            <property name="text">
+             <string>VIP</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
